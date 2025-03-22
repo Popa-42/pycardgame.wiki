@@ -1,5 +1,3 @@
-# Card Class Documentation
-
 The `Card` class is the foundation for representing individual playing cards in PyCardGame. It encapsulates properties
 such as rank, suit, and trump status, and supports dynamic attributes through additional keyword arguments.
 
