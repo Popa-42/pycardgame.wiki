@@ -92,17 +92,15 @@ print(game)  # Output: Game of 2 players
 
 The repository is organized into several key files:
 
-> `base.py`:
-> Contains the core implementations of the [Card](Card.md) and [Deck](Deck.md) classes. These classes handle the
-> creation and management of individual cards and full decks.
-
-> `game.py`:
-> Implements the [Player](Player.md) and [Game](Game.md) classes. These facilitate game mechanics such as dealing cards,
-> playing turns, and scoring.
-
-> `types.py`:
-> Provides several type aliases for suits and ranks using e.g. Python's Literal types, ensuring type safety throughout
-> the package.
+- `base.py`:
+  Contains the core implementations of the [Card](Card.md) and [Deck](Deck.md) classes. These classes handle the
+  creation and management of individual cards and full decks.
+- `game.py`:
+  Implements the [Player](Player.md) and [Game](Game.md) classes. These facilitate game mechanics such as dealing cards,
+  playing turns, and scoring.
+- `types.py`:
+  Provides several type aliases for suits and ranks using e.g. Python's Literal types, ensuring type safety throughout
+  the package.
 
 A screenshot of the project structure is also included in the repository to provide a visual overview.
 
