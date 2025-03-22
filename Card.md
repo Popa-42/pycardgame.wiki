@@ -115,20 +115,22 @@ Below is a sample usage demonstrating how to create and work with `Card` objects
 from pycardgame import Card
 
 # Create cards using both string and integer parameters
-card1 = Card("Ace", "Diamonds")
-card2 = Card(7, "Hearts")  # Using an integer for rank index. 7 corresponds to "9" in this case
-card3 = Card("Jack", 2)  # Using an integer for suit index (Diamonds)
+card1 = Card("Ace", "Hearts")
+card2 = Card(7, "Diamonds")  # Using an integer for rank index. 7 corresponds to "9" in this case
+card3 = Card("Jack", 0, trump=True)  # Using an integer for suit index (Clubs)
 
 # Print card information
-print(card1)  # Output: Ace of Diamonds (with trump info if applicable)
-print(card2)  # Output: 9 of Hearts
+print(card1)  # Output: Ace of Hearts
+print(card2)  # Output: 9 of Diamonds
+print(card3)  # Output: Jack of Clubs (trump)
 
 # Compare cards
-print(card1 == card3)  # Output: False unless both cards have identical rank and suit
+print(card1 < card2)  # Output: False (Ace of Hearts > 9 of Diamonds, suit is prioritized)
+print(card1 > card3)  # Output: False (Ace of Hearts < Jack of Clubs (trump), trump is prioritized)
 
 # Set and check trump status
 card2.set_trump(True)
-print(card2)  # Output: 9 of Hearts (trump)
+print(card2)  # Output: 9 of Diamonds (trump)
 ```
 
 ### Customizing Cards
@@ -146,8 +148,8 @@ from pycardgame import Card, Deck
 Card.suit_names = ["Cups", "Golds", "Clubs", "Swords"]
 Card.rank_names = ["7", "8", "9", "10", "Esquire", "Knight", "King", "Ace"]
 
-deck = Deck().shuffle()
-print(deck[0])  # Output: e.g. 10 of Swords (or any other card from the custom deck)
+deck = Deck()
+print(deck[0])  # Output: 7 of Cups
 ```
 
 > [!NOTE]
