@@ -33,25 +33,25 @@ pip install -i https://test.pypi.org/simple/ pycardgame
 
 ## Usage
 
-### [`Card`](Card.md) Class
+### `Card` Class
 
-The [`Card`](Card.md) class represents a single playing card. It includes attributes and methods for getting and setting
+The `Card` class represents a single playing card. It includes attributes and methods for getting and setting
 rank, suit, and whether the card is a trump card. The class also provides methods for comparing cards based on their
 rank and suit.
 
 More details can be found in the [Card documentation](Card.md).
 
-### [`Deck`](Deck.md) Class
+### `Deck` Class
 
-The [`Deck`](Deck.md) class represents a collection of [`Card`](Card.md) objects. It includes methods for shuffling,
+The `Deck` class represents a collection of `Card` objects. It includes methods for shuffling,
 drawing, adding, and sorting cards. The deck can be reset to a standard 52-card set.
 
 More details in the [Deck documentation](Deck.md).
 
-### [`Player`](Player.md) and [`Game`](Game.md) Classes
+### `Player` and `Game` Classes
 
-The [`Player`](Player.md) class encapsulates a game participant’s details, including their hand and score. The
-[`Game`](Game.md) class coordinates gameplay by managing players, dealing cards, applying game rules such as setting a
+The `Player` class encapsulates a game participant’s details, including their hand and score. The
+`Game` class coordinates gameplay by managing players, dealing cards, applying game rules such as setting a
 trump suit, and much more.
 
 More details in the [Player documentation](Player.md) and [Game documentation](Game.md).
