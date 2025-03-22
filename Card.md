@@ -12,9 +12,9 @@ such as rank, suit, and trump status, and supports dynamic attributes through ad
 ## Attributes
 
 - **Class Attributes:**
-  - **`rank_names`**: `list[`[`Rank`](Types.md#Rank)`| str]` — A list of rank names in ascending
+  - **`rank_names`**: `list[`[`Rank`](Types#Rank)`| str]` — A list of rank names in ascending
     order. Defaults to: `["2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace"]`
-  - **`suit_names`**: `list[`[`Rank`](Types.md#Suit)`| str]` — A list of suit names in ascending
+  - **`suit_names`**: `list[`[`Rank`](Types#Suit)`| str]` — A list of suit names in ascending
     order. Defaults to: `["Clubs", "Diamonds", "Hearts", "Spades"]`
 
 - **Instance Attributes:**
@@ -36,10 +36,10 @@ such as rank, suit, and trump status, and supports dynamic attributes through ad
   Creates a new card instance.
 
   - **Parameters:**  
-    - **`rank`**: [`Rank`](Types.md#Rank)`| int | str | None` — The card’s rank, provided either as a string
+    - **`rank`**: [`Rank`](Types#Rank)`| int | str | None` — The card’s rank, provided either as a string
       (e.g., `"Ace"`) or an integer index. If the given string is not found in `rank_names` or the index is out of
       range, a `ValueError` is raised.
-    - **`suit`**: [`Suit`](Types.md#Suit)`| int | str | None` — The card’s suit, provided either as a string
+    - **`suit`**: [`Suit`](Types#Suit)`| int | str | None` — The card’s suit, provided either as a string
       (e.g., `"Hearts"`) or an integer index. If the given string is not found in `suit_names` or the index is out of
       range, a `ValueError` is raised.
     - **`trump`**: `bool` (optional) — Whether the card is a trump card. Defaults to `False`.
@@ -52,13 +52,13 @@ such as rank, suit, and trump status, and supports dynamic attributes through ad
 
   - **Parameters:**  
     - **`as_index`**: `bool` — If `True`, the suit is returned as an integer index; otherwise, as a string.
-  - **Returns:** [`Suit`](Types.md#Suit)`| int | str` — The suit of the card.
+  - **Returns:** [`Suit`](Types#Suit)`| int | str` — The suit of the card.
 
 - <a name="set_suit"/>**`set_suit(self, suit)`**  
   Sets the card’s suit. Accepts a suit name or an integer index.
 
   - **Parameters:**  
-    - **`suit`**: [`Suit`](Types.md#Suit)`| int | str` — The suit to set. If the given string is not found in
+    - **`suit`**: [`Suit`](Types#Suit)`| int | str` — The suit to set. If the given string is not found in
       `suit_names` or the index is out of range, a `ValueError` is raised.
   - **Returns:** `Card` — The card instance with the updated suit.
 
@@ -67,13 +67,13 @@ such as rank, suit, and trump status, and supports dynamic attributes through ad
 
   - **Parameters:**  
     - **`as_index`**: `bool` — If `True`, the rank is returned as an integer index; otherwise, as a string.
-  - **Returns:** [`Rank`](Types.md#Rank)`| int | str` — The rank of the card.
+  - **Returns:** [`Rank`](Types#Rank)`| int | str` — The rank of the card.
 
 - <a name="set_rank"/>**`set_rank(self, rank)`**  
   Sets the card’s rank. Accepts a rank name or an integer index.
 
   - **Parameters:**  
-    - **`rank`**: [`Rank`](Types.md#Rank)`| int | str` — The rank to set. If the given string is not found in
+    - **`rank`**: [`Rank`](Types#Rank)`| int | str` — The rank to set. If the given string is not found in
       `rank_names` or the index is out of range, a `ValueError` is raised.
   - **Returns:** `Card` — The card instance with the updated rank.
 
