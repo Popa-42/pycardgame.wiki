@@ -12,21 +12,21 @@ such as rank, suit, and trump status, and supports dynamic attributes through ad
 ## Attributes
 
 - **Class Attributes:**
-  - **`rank_names`**: `list[`[`Rank`](Types#Rank)`| str]` — A list of rank names in ascending
+  - <a name="rank_names"/>**`rank_names`**: `list[`[`Rank`](Types#Rank)`| str]` — A list of rank names in ascending
     order. Defaults to: `["2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace"]`
-  - **`suit_names`**: `list[`[`Rank`](Types#Suit)`| str]` — A list of suit names in ascending
+  - <a name="suit_names"/>**`suit_names`**: `list[`[`Rank`](Types#Suit)`| str]` — A list of suit names in ascending
     order. Defaults to: `["Clubs", "Diamonds", "Hearts", "Spades"]`
 
 - **Instance Attributes:**
-  - **`rank`**: `int | None` — The rank of the card, stored as an integer index referencing `rank_names`.
-  - **`suit`**: `int | None` — The suit of the card, stored as an integer index referencing `suit_names`.
+  - **`rank`**: `int | None` — The rank of the card, stored as an integer index referencing [`rank_names`](#rank_names).
+  - **`suit`**: `int | None` — The suit of the card, stored as an integer index referencing [`suit_names`](#suit_names).
   - **`trump`** — A boolean indicating whether the card is marked as a trump card.
   - Additional attributes can be added via `**kwargs` for extended functionality.
 
 > [!WARNING]
 > The `rank` and `suit` attributes are stored as _**integer indices**_, not strings. This allows for efficient
-> comparison and sorting of cards. To access the string representation of a card’s rank or suit, the `get_rank` and
-> `get_suit` methods can be used.
+> comparison and sorting of cards. To access the string representation of a card’s rank or suit, the
+> [`get_rank`](#get_rank) and [`get_suit`](#get_suit) methods can be used.
 
 ## Methods
 
@@ -37,11 +37,11 @@ such as rank, suit, and trump status, and supports dynamic attributes through ad
 
   - **Parameters:**  
     - **`rank`**: [`Rank`](Types#Rank)`| int | str | None` — The card’s rank, provided either as a string
-      (e.g., `"Ace"`) or an integer index. If the given string is not found in `rank_names` or the index is out of
-      range, a `ValueError` is raised.
+      (e.g., `"Ace"`) or an integer index. If the given string is not found in [`rank_names`](#rank_names) or the index
+      is out of range, a `ValueError` is raised.
     - **`suit`**: [`Suit`](Types#Suit)`| int | str | None` — The card’s suit, provided either as a string
-      (e.g., `"Hearts"`) or an integer index. If the given string is not found in `suit_names` or the index is out of
-      range, a `ValueError` is raised.
+      (e.g., `"Hearts"`) or an integer index. If the given string is not found in [`suit_names`](#suit_names) or the
+      index is out of range, a `ValueError` is raised.
     - **`trump`**: `bool` (optional) — Whether the card is a trump card. Defaults to `False`.
     - **`**kwargs`** — Additional attributes to set on the card.
 
@@ -51,7 +51,7 @@ such as rank, suit, and trump status, and supports dynamic attributes through ad
   Returns the card’s suit.
 
   - **Parameters:**  
-    - **`as_index`**: `bool` — If `True`, the suit is returned as an integer index; otherwise, as a string.
+    - **`as_index`**: `bool` (optional) — If `True`, the suit is returned as an integer index; otherwise, as a string.
   - **Returns:** [`Suit`](Types#Suit)`| int | str` — The suit of the card.
 
 - <a name="set_suit"/>**`set_suit(self, suit)`**  
@@ -59,14 +59,14 @@ such as rank, suit, and trump status, and supports dynamic attributes through ad
 
   - **Parameters:**  
     - **`suit`**: [`Suit`](Types#Suit)`| int | str` — The suit to set. If the given string is not found in
-      `suit_names` or the index is out of range, a `ValueError` is raised.
+      [`suit_names`](#suit_names) or the index is out of range, a `ValueError` is raised.
   - **Returns:** `Card` — The card instance with the updated suit.
 
 - <a name="get_rank"/>**`get_rank(self, as_index=False)`**  
   Returns the card’s rank.
 
   - **Parameters:**  
-    - **`as_index`**: `bool` — If `True`, the rank is returned as an integer index; otherwise, as a string.
+    - **`as_index`**: `bool` (optional) — If `True`, the rank is returned as an integer index; otherwise, as a string.
   - **Returns:** [`Rank`](Types#Rank)`| int | str` — The rank of the card.
 
 - <a name="set_rank"/>**`set_rank(self, rank)`**  
@@ -109,7 +109,7 @@ The `Card` class implements comparison operators to facilitate card sorting and 
 
 ## Usage Example
 
-Below is a sample usage demonstrating how to create and work with `Card` objects:
+Below is a simple example demonstrating how to create and work with `Card` objects:
 
 ```python
 from pycardgame import Card
@@ -135,12 +135,12 @@ print(card2)  # Output: 9 of Diamonds (trump)
 
 ### Customizing Cards
 
-If your card game has different suits or ranks, you can customize the `Card` class by modifying the `suit_names` and
-`rank_names` class attributes. Even if you for example only want to use a subset of the default suits or ranks, you
-simply need to redefine these lists.
+If your card game has different suits or ranks, you can customize the `Card` class by modifying the
+[`rank_names`](#rank_names) and [`suit_names`](#suit_names) class attributes. Even if you for example only want to use
+a subset of the default suits or ranks, you simply need to redefine these lists.
 
-In the following example, we create a custom deck of cards with suits named "Cups", "Golds", "Clubs", and "Swords", and
-ranks from 7 to 10 and then "Esquire", "Knight", "King", and "Ace":
+In the following example, we create a custom [deck of cards](Deck) with suits named "Cups", "Golds", "Clubs", and
+"Swords", and ranks from 7 to 10 followed by "Esquire", "Knight", "King", and "Ace":
 
 ```python
 from pycardgame import Card, Deck
@@ -153,15 +153,9 @@ print(deck[0])  # Output: 7 of Cups
 ```
 
 > [!NOTE]
-> Because the `suit_names` and `rank_names` attributes are class-level attributes, they affect all instances of the
-> `Card` class. This even means that when you create a new `Deck`, the cards in that deck will use the custom suits and
-> ranks.
-
-## Error Handling
-
-- **Invalid Suit or Rank:**  
-  The `set_suit` and `set_rank` methods raise a `ValueError` if an invalid suit or rank is provided. This ensures that
-  only valid card attributes are assigned.
+> Because the [`rank_names`](#rank_names) and [`suit_names`](#suit_names) attributes are class-level attributes, they
+> affect all instances of the `Card` class. This even means that when you create a new [`Deck`](Deck), the cards in that
+> deck will use the custom suits and ranks.
 
 ## Additional Features
 
