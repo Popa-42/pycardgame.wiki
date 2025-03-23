@@ -1,27 +1,30 @@
-Welcome to the PyCardGame documentation wiki. This resource is designed to help you understand and use PyCardGame—a base
-library for creating card games in Python.
+Welcome to the PyCardGame documentation wiki. This resource is designed to help
+you understand and use PyCardGame—a base library for creating card games in
+Python.
 
 ## Overview
 
-PyCardGame provides the essential components to build customizable card games. The library is built around a few core
-concepts:
+PyCardGame provides the essential components to build customizable card games.
+The library is built around a few core concepts:
 
 - **Card Class:**  
-  Represents individual playing cards with attributes such as rank, suit, and trump status. Cards support comparison
-  operations to easily determine their order.
+  Represents individual playing cards with attributes such as rank, suit, and
+  trump status. Cards support comparison operations to easily determine their
+  order.
 
 - **Deck Class:**  
-  Manages a collection of cards. It includes methods for shuffling, drawing, sorting, and counting cards. The deck can
-  be reset to a standard 52-card set.
+  Manages a collection of cards. It includes methods for shuffling, drawing,
+  sorting, and counting cards. The deck can be reset to a standard 52-card set.
 
 - **Player and Game Classes:**  
-  - The **Player** class encapsulates a game participant’s details, including their hand and score.
-  - The **Game** class coordinates gameplay by managing players, dealing cards, and applying game rules such as setting
-    a trump suit.
+  - The **Player** class encapsulates a game participant’s details, including
+    their hand and score.
+  - The **Game** class coordinates gameplay by managing players, dealing cards,
+    and applying game rules such as setting a trump suit.
 
 - **Type Definitions:**  
-  The library uses type annotations for card suits and ranks, ensuring clarity and consistency in how cards are defined
-  and manipulated.
+  The library uses type annotations for card suits and ranks, ensuring clarity
+  and consistency in how cards are defined and manipulated.
 
 ## Getting Started
 
@@ -35,26 +38,29 @@ pip install -i https://test.pypi.org/simple/ pycardgame
 
 ### `Card` Class
 
-The `Card` class represents a single playing card. It includes attributes and methods for getting and setting
-rank, suit, and whether the card is a trump card. The class also provides methods for comparing cards based on their
-rank and suit.
+The `Card` class represents a single playing card. It includes attributes and
+methods for getting and setting rank, suit, and whether the card is a trump
+card. The class also provides methods for comparing cards based on their rank
+and suit.
 
 More details can be found in the [Card documentation](Card).
 
 ### `Deck` Class
 
-The `Deck` class represents a collection of `Card` objects. It includes methods for shuffling,
-drawing, adding, and sorting cards. The deck can be reset to a standard 52-card set.
+The `Deck` class represents a collection of `Card` objects. It includes methods
+for shuffling, drawing, adding, and sorting cards. The deck can be reset to a
+standard 52-card set.
 
 More details in the [Deck documentation](Deck).
 
 ### `Player` and `Game` Classes
 
-The `Player` class encapsulates a game participant’s details, including their hand and score. The
-`Game` class coordinates gameplay by managing players, dealing cards, applying game rules such as setting a
-trump suit, and much more.
+The `Player` class encapsulates a game participant’s details, including their
+hand and score. The`Game` class coordinates gameplay by managing players,
+dealing cards, applying game rules such as setting a trump suit, and much more.
 
-More details in the [Player documentation](Player) and [Game documentation](Game).
+More details in the [Player documentation](Player) and
+[Game documentation](Game).
 
 ### Examples
 
@@ -93,30 +99,32 @@ print(game)  # Output: Game of 2 players
 The repository is organized into several key files:
 
 - `base.py`:
-  Contains the core implementations of the [Card](Card) and [Deck](Deck) classes. These classes handle the
-  creation and management of individual cards and full decks.
+  Contains the core implementations of the [Card](Card) and [Deck](Deck)
+  classes. These classes handle the creation and management of individual cards
+  and full decks.
 - `game.py`:
-  Implements the [Player](Player) and [Game](Game) classes. These facilitate game mechanics such as dealing cards,
-  playing turns, and scoring.
+  Implements the [Player](Player) and [Game](Game) classes. These facilitate
+  game mechanics such as dealing cards, playing turns, and scoring.
 - `types.py`:
-  Provides several type aliases for suits and ranks using e.g. Python's Literal types, ensuring type safety throughout
-  the package.
-
-A screenshot of the project structure is also included in the repository to provide a visual overview.
+  Provides several type aliases for suits and ranks using e.g. Python's Literal
+  types, ensuring type safety throughout the package.
 
 ## Contributing
 
-Contributions are welcome. Please review the contribution guidelines under [CONTRIBUTING](CONTRIBUTING) before
-submitting any changes. If you encounter any issues or have suggestions for improvements, feel free to open an issue on
-the repository.
+Contributions are welcome. Please review the contribution guidelines under
+[CONTRIBUTING](CONTRIBUTING) before submitting any changes. If you encounter any
+issues or have suggestions for improvements, feel free to open an issue on the
+repository.
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0. For more details, refer to the [LICENSE](LICENSE)
-file included in the repository.
+This project is licensed under the GNU General Public License v3.0. For more
+details, refer to the [LICENSE](LICENSE) file included in the repository.
 
 ---
 
-For more detailed information on the library's classes, methods, and usage, refer to the individual documentation pages
-for the [Card](Card), [Deck](Deck), [Player](Player), and [Game](Game) classes. These pages provide in-depth
-explanations and examples to help you leverage PyCardGame effectively in your projects.
+For more detailed information on the library's classes, methods, and usage,
+refer to the individual documentation pages for the [Card](Card), [Deck](Deck),
+[Player](Player), and [Game](Game) classes. These pages provide in-depth
+explanations and examples to help you leverage PyCardGame effectively in your
+projects.
