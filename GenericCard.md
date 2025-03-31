@@ -15,10 +15,10 @@ such as rank, suit, and trump status.
 ## Attributes
 
 - **Class Attributes:**
-  - <a name="RANKS"/>**`RANKS`**: `List[_RankT]` — A list of rank names in
-    ascending order. Must be defined by subclasses.
-  - <a name="SUITS"/>**`SUITS`**: `List[_SuitT]` — A list of suit names in
-    ascending order. Must be defined by subclasses.
+  - <a name="RANKS"/>**`RANKS`**: `List[`[`_RankT`](Types#_RankT)`]` — A list of
+    rank names in ascending order. Must be defined by subclasses.
+  - <a name="SUITS"/>**`SUITS`**: `List[`[`_SuitT`](Types#_SuitT)`]` — A list of
+    suit names in ascending order. Must be defined by subclasses.
 
 - **Instance Attributes:**
   - **`rank`**: `Optional[int]` — The rank of the card, stored as an integer
@@ -42,14 +42,14 @@ such as rank, suit, and trump status.
   Creates a new card instance.
 
   - **Parameters:**  
-    - **`rank`**: `Optional[Union[_RankT, int]]` — The card's rank,
-      provided either as a string (e.g., `"Ace"`) or an integer index. If the
-      given string is not found in [`RANKS`](#RANKS) or the index is
-      out of range, a `ValueError` is raised.
-    - **`suit`**: `Optional[Union[_SuitT, int]]` — The card's suit,
-      provided either as a string (e.g., `"Hearts"`) or an integer index. If the
-      given string is not found in [`SUITS`](#SUITS) or the index is
-      out of range, a `ValueError` is raised.
+    - **`rank`**: `Optional[Union[`[`_RankT`](Types#_RankT)`, int]]` — The
+      card's rank, provided either as a string (e.g., `"Ace"`) or an integer
+      index. If the given string is not found in [`RANKS`](#RANKS) or the index
+      is out of range, a `ValueError` is raised.
+    - **`suit`**: `Optional[Union[`[`_SuitT`](Types#_SuitT)`, int]]` — The
+      card's suit, provided either as a string (e.g., `"Hearts"`) or an integer
+      index. If the given string is not found in [`SUITS`](#SUITS) or the index
+      is out of range, a `ValueError` is raised.
     - **`trump`**: `bool` (optional) — Whether the card is a trump card.
       Defaults to `False`.
 
@@ -61,17 +61,18 @@ such as rank, suit, and trump status.
   - **Parameters:**  
     - **`as_index`**: `bool` (optional) — If `True`, the suit is returned as an
       integer index; otherwise, as a string.
-  - **Returns:** `Optional[Union[_SuitT, int]]` — The suit of the card.
+  - **Returns:** `Optional[Union[`[`_SuitT`](Types#_SuitT)`, int]]` — The suit
+    of the card.
 
 - <a name="set_suit"/>**`set_suit(self, suit)`**  
   Sets the card's suit. Accepts a suit name or an integer index.
 
   - **Parameters:**  
-    - **`suit`**: `Optional[Union[_SuitT, int]]` — The suit to set. If the
-      given string is not found in [`SUITS`](#SUITS) or the index is
-      out of range, a `ValueError` is raised.
-  - **Returns:** `GenericCard[_RankT, _SuitT]` — The card instance with the
-    updated suit.
+    - **`suit`**: `Optional[Union[`[`_SuitT`](Types#_SuitT)`, int]]` — The suit
+      to set. If the given string is not found in [`SUITS`](#SUITS) or the index
+      is out of range, a `ValueError` is raised.
+  - **Returns:** `GenericCard[`[`_RankT`](Types#_RankT),
+    [`_SuitT`](Types#_SuitT)`]` — The card instance with the updated suit.
 
 - <a name="get_rank"/>**`get_rank(self, as_index=False)`**  
   Returns the card's rank.
@@ -79,17 +80,18 @@ such as rank, suit, and trump status.
   - **Parameters:**  
     - **`as_index`**: `bool` (optional) — If `True`, the rank is returned as an
       integer index; otherwise, as a string.
-  - **Returns:** `Optional[Union[_RankT, int]]` — The rank of the card.
+  - **Returns:** `Optional[Union[`[`_RankT`](Types#_RankT)`, int]]` — The rank
+    of the card.
 
 - <a name="set_rank"/>**`set_rank(self, rank)`**  
   Sets the card's rank. Accepts a rank name or an integer index.
 
   - **Parameters:**  
-    - **`rank`**: `Optional[Union[_RankT, int]]` — The rank to set. If the given
-      string is not found in [`RANKS`](#RANKS) or the index is out of range, a
-      `ValueError` is raised.
-  - **Returns:** `GenericCard[_RankT, _SuitT]` — The card instance with the
-    updated rank.
+    - **`rank`**: `Optional[Union[`[`_RankT`](Types#_RankT)`, int]]` — The rank
+      to set. If the given string is not found in [`RANKS`](#RANKS) or the index
+      is out of range, a `ValueError` is raised.
+  - **Returns:** `GenericCard[`[`_RankT`](Types#_RankT),
+    [`_SuitT`](Types#_SuitT)`]` — The card instance with the updated rank.
 
 - <a name="get_trump"/>**`get_trump(self)`**  
   Returns whether the card is marked as a trump card.
@@ -102,8 +104,9 @@ such as rank, suit, and trump status.
 
   - **Parameters:**  
     - **`trump`**: `bool` — Whether the card is a trump card.
-  - **Returns:** `GenericCard[_RankT, _SuitT]` — The card instance with the
-    updated trump status.
+  - **Returns:** `GenericCard[`[`_RankT`](Types#_RankT),
+    [`_SuitT`](Types#_SuitT)`]` — The card instance with the updated trump
+    status.
 
 ### Comparison Operators
 
@@ -170,8 +173,8 @@ print(card2)  # Output: Blue 2 (trump)
 
 - **Generic Type Parameters:**  
   The class is generic with two type parameters:
-  - `_RankT`: The type of the card ranks
-  - `_SuitT`: The type of the card suits
+  - [`_RankT`](Types#_RankT): The type of the card ranks
+  - [`_SuitT`](Types#_SuitT): The type of the card suits
   This allows for type-safe card implementations with custom rank and suit
   types.
 

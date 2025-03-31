@@ -21,15 +21,15 @@ game mechanics.
 ## Attributes
 
 - **Class Attributes:**
-  - **`_card_type`**: `Type[_CardT]` — The type of card to use in the deck.
-    Must be defined by subclasses.
+  - **`_card_type`**: `Type[`[`_CardT`](Types#_CardT)`]` — The type of card to use in the
+    deck. Must be defined by subclasses.
 
 - **Instance Attributes:**
-  - **`cards`**: `List[_CardT]` — A list containing the [`GenericCard`](GenericCard)
-    objects that make up the deck. When no initial cards are provided, a
-    standard deck is generated based on all combinations of the
-    [ranks](GenericCard#RANKS) and [suits](GenericCard#SUITS) defined in the
-    [`GenericCard`](GenericCard) class.
+  - **`cards`**: `List[`[`_CardT`](Types#_CardT)`]` — A list containing the
+    [`GenericCard`](GenericCard)objects that make up the deck. When no initial
+    cards are provided, a standard deck is generated based on all combinations
+    of the[ranks](GenericCard#RANKS) and [suits](GenericCard#SUITS) defined in
+    the[`GenericCard`](GenericCard) class.
 
 ## Methods
 
@@ -39,9 +39,9 @@ game mechanics.
   Creates a new deck instance.
 
   - **Parameters:**  
-    - **`cards`**: `Optional[List[_CardT]]` — A custom list of
-      [`GenericCard`](GenericCard) objects. If omitted, a full deck is created
-      using the [`reset()`](#reset) method.
+    - **`cards`**: `Optional[List[`[`_CardT`](Types#_CardT)`]]` — A custom list
+      of [`GenericCard`](GenericCard) objects. If omitted, a full deck is
+      created using the [`reset()`](#reset) method.
 
 ### Deck Management Methods
 
@@ -49,12 +49,12 @@ game mechanics.
   Creates a full deck by iterating over every combination of suit and rank from
   the [`GenericCard`](GenericCard) class, then sorts the deck.
 
-  - **Returns:** `GenericDeck[_CardT]` — The deck instance.
+  - **Returns:** `GenericDeck[`[`_CardT`](Types#_CardT)`]` — The deck instance.
 
 - <a name="shuffle"/>**`shuffle(self)`**  
   Randomly shuffles the cards in the deck.
 
-  - **Returns:** `GenericDeck[_CardT]` — The deck instance.
+  - **Returns:** `GenericDeck[`[`_CardT`](Types#_CardT)`]` — The deck instance.
 
 - <a name="draw"/>**`draw(self, n=1)`**  
   Draws `n` cards from the top of the deck.
@@ -62,31 +62,32 @@ game mechanics.
   - **Parameters:**  
     - **`n`**: `int` (optional) — The number of cards to draw. Defaults to
       `1`.
-  - **Returns:** `List[_CardT]` — A list of drawn cards.
+  - **Returns:** `List[`[`_CardT`](Types#_CardT)`]` — A list of drawn cards.
 
 - <a name="add"/>**`add(self, *cards)`**  
   Adds one or more cards to the bottom of the deck.
 
   - **Parameters:**  
-    - **`*cards`**: `_CardT` — The cards to be added to the deck.
-  - **Returns:** `GenericDeck[_CardT]` — The deck instance.
+    - **`*cards`**: [`_CardT`](Types#_CardT) — The cards to be added to the deck.
+  - **Returns:** `GenericDeck[`[`_CardT`](Types#_CardT)`]` — The deck instance.
 
 - <a name="remove"/>**`remove(self, *cards)`**  
   Removes one or more cards from the deck.
 
   - **Parameters:**  
-    - **`*cards`**: `_CardT` — The cards to be removed from the deck.
+    - **`*cards`**: [`_CardT`](Types#_CardT) — The cards to be removed from the deck.
       Raises a `ValueError` if any card is not found in the deck.
-  - **Returns:** `GenericDeck[_CardT]` — The deck instance.
+  - **Returns:** `GenericDeck[`[`_CardT`](Types#_CardT)`]` — The deck instance.
 
 - <a name="count"/>**`count(self, card)`**  
   Counts the number of occurrences of a specific card, rank, or suit in the
   deck.
 
   - **Parameters:**  
-    - **`card`**: `Union[_CardT, _RankT, _SuitT]` — Either a card instance,
-      a rank, or a suit. Raises a `ValueError` if the given card is not a valid
-      card instance, rank, or suit.
+    - **`card`**: `Union[`[`_CardT`](Types#_CardT), [`_RankT`](Types#_RankT),
+      [`_SuitT`](Types#_SuitT)`]` — Either a card instance, a rank, or a suit.
+      Raises a `ValueError` if the given card is not a valid card instance,
+      rank, or suit.
   - **Returns:** `int` — The number of occurrences of the specified card, rank,
     or suit in the deck.
 
@@ -94,20 +95,20 @@ game mechanics.
   Returns the indices of all occurrences of a given card in the deck.
 
   - **Parameters:**  
-    - **`card`**: `_CardT` — The card to search for in the deck.
+    - **`card`**: [`_CardT`](Types#_CardT) — The card to search for in the deck.
   - **Returns:** `List[int]` — A list of indices where the card is found. If the
     card is not found, an empty list is returned.
 
 - <a name="get_cards"/>**`get_cards(self)`**  
   Retrieves the entire list of cards in the deck.
 
-  - **Returns:** `List[_CardT]` — A list of all cards in the deck.
+  - **Returns:** `List[`[`_CardT`](Types#_CardT)`]` — A list of all cards in the deck.
 
 - <a name="get_top_card"/>**`get_top_card(self)`**  
   Returns the card at the top of the deck without removing it.
 
-  - **Returns:** `Optional[_CardT]` — The top card of the deck if the deck
-    is not empty; otherwise, `None`.
+  - **Returns:** `Optional[`[`_CardT`](Types#_CardT)`]` — The top card of the deck if the
+    deck is not empty; otherwise, `None`.
 
 ### Sorting and Special Methods
 
@@ -118,14 +119,15 @@ game mechanics.
     - `by`: `Literal["suit", "rank"]` (optional) — The sorting criterion. Can be
       `"suit"` or `"rank"`. Defaults to `"suit"`. Raises a `ValueError` if an
       invalid criterion is provided.
-  - **Returns:** `GenericDeck[_CardT]` — The sorted deck instance.
+  - **Returns:** `GenericDeck[`[`_CardT`](Types#_CardT)`]` — The sorted deck instance.
 
 - <a name="__getitem__"/>**`__getitem__(self, key)`**  
   Enables indexing into the deck to retrieve a specific card or slice of cards.
 
   - **Parameters:**  
     - **`key`**: `int | slice` — The index or slice to retrieve.
-  - **Returns:** `_CardT | List[_CardT]` — The requested card(s).
+  - **Returns:** [`_CardT`](Types#_CardT)`| List[`[`_CardT`](Types#_CardT)`]` — The requested
+    card(s).
 
 - <a name="__len__"/>**`__len__(self)`**  
   Returns the total number of cards in the deck.
@@ -135,7 +137,8 @@ game mechanics.
 - <a name="__iter__"/>**`__iter__(self)`**  
   Allows iteration over the cards in the deck.
 
-  - **Returns:** `Iterator[_CardT]` — An iterator over the cards in the deck.
+  - **Returns:** `Iterator[`[`_CardT`](Types#_CardT)`]` — An iterator over the cards in
+    the deck.
 
 - <a name="__str__"/>**`__str__(self)`**  
   Provides a user-friendly string representation of the deck, including the card
@@ -197,7 +200,7 @@ for card in deck.get_cards():
 
 - **Generic Type Parameter:**  
   The class is generic with one type parameter:
-  - `_CardT`: The type of card to use in the deck
+  - [`_CardT`](Types#_CardT): The type of card to use in the deck
   This allows for type-safe deck implementations with custom card types.
 
 - **Method Chaining:**  
