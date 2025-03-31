@@ -40,8 +40,8 @@ game mechanics.
 
   - **Parameters:**  
     - **`cards`**: `Optional[List[_CardT]]` — A custom list of
-      [`GenericCard`](GenericCard) objects. If omitted, a full deck is created using
-      the [`reset()`](#reset) method.
+      [`GenericCard`](GenericCard) objects. If omitted, a full deck is created
+      using the [`reset()`](#reset) method.
 
 ### Deck Management Methods
 
@@ -167,18 +167,18 @@ class CustomDeck(GenericDeck[CustomCard]):
 
 # Create a new deck and shuffle it
 deck = CustomDeck().shuffle()
-print(deck)  # Example output: "Deck of 9 cards. Top card: 1 of Red"
+print(deck)  # Example output: "Deck of 9 cards. Top card: Red 1"
 
 # Draw two cards from the deck
 drawn_cards = deck.draw(2)
 print("Drawn cards:")
 for card in drawn_cards:
-    print(card)  # Example outputs: "1 of Red", "2 of Blue"
+    print(card)  # Example outputs: "Red 1", "Blue 2"
 
 # Add one of the drawn cards back to the deck
 deck.add(drawn_cards[0])
 print("Deck after adding a card back:")
-print(deck)  # Example output: "Deck of 8 cards. Top card: 3 of Green"
+print(deck)  # Example output: "Deck of 8 cards. Top card: Green 3"
 
 # Count occurrences of a specific rank and suit in the deck
 rank_count = deck.count("1")

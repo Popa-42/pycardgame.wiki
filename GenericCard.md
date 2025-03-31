@@ -153,9 +153,9 @@ card2 = CustomCard(1, "Blue")  # Using an int for rank index ("2" in this case)
 card3 = CustomCard("3", 0, trump=True)  # Using an integer for suit index ("Red")
 
 # Print card information
-print(card1)  # Output: 1 of Red
-print(card2)  # Output: 2 of Blue
-print(card3)  # Output: 3 of Red (trump)
+print(card1)  # Output: Red 1
+print(card2)  # Output: Blue 2
+print(card3)  # Output: Red 3 (trump)
 
 # Compare cards
 print(card1 < card2)  # Output: False (suit is prioritized)
@@ -163,7 +163,7 @@ print(card1 > card3)  # Output: False (trump is prioritized)
 
 # Set and check trump status
 card2.set_trump(True)
-print(card2)  # Output: 2 of Blue (trump)
+print(card2)  # Output: Blue 2 (trump)
 ```
 
 ## Additional Features
