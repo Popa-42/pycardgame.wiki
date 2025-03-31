@@ -54,7 +54,7 @@ The library includes preset implementations for common card games:
 - `PokerGame`: Game implementation for poker-style games
 
 > [!NOTE]
-> More implementation will follow.
+> More implementations will follow.
 
 ### Examples
 
@@ -159,7 +159,7 @@ details, refer to the [LICENSE](LICENSE) file included in the repository.
 ---
 
 For more detailed information on the library's classes, methods, and usage,
-refer to the individual documentation pages for the [Card](GenericCard), [Deck](GenericDeck),
-[Player](GenericPlayer), and [Game](GenericGame) classes. These pages provide in-depth
-explanations and examples to help you leverage PyCardGame effectively in your
-projects.
+refer to the individual documentation pages for the [GenericCard](GenericCard),
+[GenericDeck](GenericDeck), [GenericPlayer](GenericPlayer), and
+[GenericGame](GenericGame) classes. These pages provide in-depth explanations
+and examples to help you leverage PyCardGame effectively in your projects.
