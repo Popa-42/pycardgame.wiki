@@ -31,16 +31,21 @@ pip install -i https://test.pypi.org/simple/ pycardgame
 
 ### Generic Base Classes
 
-The library provides generic base classes that can be used to create custom card games:
+The library provides generic base classes that can be used to create custom card
+games:
 
 - [`GenericCard`](GenericCard): Base class for playing cards
 - [`GenericDeck`](GenericDeck): Base class for card decks
 - [`GenericPlayer`](GenericPlayer): Base class for game players
 - [`GenericGame`](GenericGame): Base class for card games
 
-These classes are generic and can be used to create any type of card game. They provide methods for managing cards, decks, players, and game logic. The generic classes are designed to be flexible and extensible, allowing you to create custom card games with different rules and mechanics.
+These classes are generic and can be used to create any type of card game. They
+provide methods for managing cards, decks, players, and game logic. The generic
+classes are designed to be flexible and extensible, allowing you to create
+custom card games with different rules and mechanics.
 
-For a detailed explanation of each class, please refer to our [Wiki](https://github.com/Popa-42/pycardgame/wiki).
+For a detailed explanation of each class, please refer to our
+[Wiki](https://github.com/Popa-42/pycardgame/wiki).
 
 ### Preset Implementations
 
@@ -136,13 +141,18 @@ game.play_round()
 The repository is organized into several key files:
 
 - `base.py`:
-  Contains the core implementations of the [GenericCard](GenericCard) and [GenericDeck](GenericDeck) classes. These classes handle the creation and management of individual cards and full decks.
+  Contains the core implementations of the [GenericCard](GenericCard) and
+  [GenericDeck](GenericDeck) classes. These classes handle the creation and
+  management of individual cards and full decks.
 - `game.py`:
-  Implements the [GenericPlayer](GenericPlayer) and [GenericGame](GenericGame) classes. These facilitate game mechanics such as dealing cards, playing turns, and scoring.
+  Implements the [GenericPlayer](GenericPlayer) and [GenericGame](GenericGame)
+  classes. These facilitate game mechanics such as dealing cards, playing turns,
+  and scoring.
 - `presets.py`:
   Provides preset implementations for common card games, such as poker.
 - `types.py`:
-  Provides several type aliases for suits and ranks using e.g. Python's Literal types, ensuring type safety throughout the package.
+  Provides several type aliases for suits and ranks using e.g. Python's Literal
+  types, ensuring type safety throughout the package.
 
 ## Contributing
 
