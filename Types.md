@@ -4,7 +4,7 @@ creating custom card games using it.
 
 ## Type Aliases
 
-- <a name="_CardT">**`_CardT`**: `TypeVar("_CardT", bound="GenericCard")`  
+- <a name="_CardT"/>**`_CardT`**: `TypeVar("_CardT", bound="GenericCard")`  
   A type variable representing a card type that is bound to the `GenericCard`
   class.
 
