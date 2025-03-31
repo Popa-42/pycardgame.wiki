@@ -7,24 +7,17 @@ Python.
 PyCardGame provides the essential components to build customizable card games.
 The library is built around a few core concepts:
 
-- **Card Class:**  
-  Represents individual playing cards with attributes such as rank, suit, and
-  trump status. Cards support comparison operations to easily determine their
-  order.
+- **Generic Base Classes:**  
+  The library provides generic base classes that can be used to create custom card games:
+  - [`GenericCard`](GenericCard): Base class for playing cards
+  - [`GenericDeck`](GenericDeck): Base class for card decks
+  - [`GenericPlayer`](GenericPlayer): Base class for game players
+  - [`GenericGame`](GenericGame): Base class for card games
 
-- **Deck Class:**  
-  Manages a collection of cards. It includes methods for shuffling, drawing,
-  sorting, and counting cards. The deck can be reset to a standard 52-card set.
-
-- **Player and Game Classes:**  
-  - The **Player** class encapsulates a game participant’s details, including
-    their hand and score.
-  - The **Game** class coordinates gameplay by managing players, dealing cards,
-    and applying game rules such as setting a trump suit.
-
-- **Type Definitions:**  
-  The library uses type annotations for card suits and ranks, ensuring clarity
-  and consistency in how cards are defined and manipulated.
+- **Preset Implementations:**  
+  The library includes preset implementations for common card games:
+  - **Poker:** Standard 52-card deck implementation with poker-specific features
+  - More implementations will follow
 
 ## Getting Started
 
@@ -36,62 +29,106 @@ pip install -i https://test.pypi.org/simple/ pycardgame
 
 ## Usage
 
-### `Card` Class
+### Generic Base Classes
 
-The `Card` class represents a single playing card. It includes attributes and
-methods for getting and setting rank, suit, and whether the card is a trump
-card. The class also provides methods for comparing cards based on their rank
-and suit.
+The library provides generic base classes that can be used to create custom card games:
 
-More details can be found in the [Card documentation](Card).
+- [`GenericCard`](GenericCard): Base class for playing cards
+- [`GenericDeck`](GenericDeck): Base class for card decks
+- [`GenericPlayer`](GenericPlayer): Base class for game players
+- [`GenericGame`](GenericGame): Base class for card games
 
-### `Deck` Class
+These classes are generic and can be used to create any type of card game. They provide methods for managing cards, decks, players, and game logic. The generic classes are designed to be flexible and extensible, allowing you to create custom card games with different rules and mechanics.
 
-The `Deck` class represents a collection of `Card` objects. It includes methods
-for shuffling, drawing, adding, and sorting cards. The deck can be reset to a
-standard 52-card set.
+For a detailed explanation of each class, please refer to our [Wiki](https://github.com/Popa-42/pycardgame/wiki).
 
-More details in the [Deck documentation](Deck).
+### Preset Implementations
 
-### `Player` and `Game` Classes
+The library includes preset implementations for common card games:
 
-The `Player` class encapsulates a game participant’s details, including their
-hand and score. The`Game` class coordinates gameplay by managing players,
-dealing cards, applying game rules such as setting a trump suit, and much more.
+#### Poker
 
-More details in the [Player documentation](Player) and
-[Game documentation](Game).
+- `PokerCard`: Standard playing card implementation
+- `PokerDeck`: Standard 52-card deck implementation
+- `PokerPlayer`: Player implementation for poker-style games
+- `PokerGame`: Game implementation for poker-style games
+
+> [!NOTE]
+> More implementation will follow.
 
 ### Examples
 
-Below are a few examples to illustrate how to use the library:
-
-#### Creating Cards and a Deck
+#### Using Preset Classes
 
 ```python
-from pycardgame import Card, Deck
+from pycardgame import PokerCard, PokerDeck, PokerPlayer, PokerGame
 
-# Create a card and display it
-card = Card("Ace", "Spades")
-print(card)  # Output: Ace of Spades
+# Create cards
+ace_hearts = PokerCard("Ace", "Hearts")
+king_spades = PokerCard("King", "Spades")
 
-# Create a deck, shuffle it, and display the deck
-deck = Deck().shuffle()
-print(deck)  # Output: Deck of 52 cards (with details about the top card)
-```
-
-#### Setting up a Game
-
-```python
-from pycardgame import Game, Player
+# Create a deck
+deck = PokerDeck().shuffle()
+print(deck)  # Output: Deck of 52 cards
 
 # Create players
-player1 = Player("Alice")
-player2 = Player("Bob")
+player1 = PokerPlayer("Alice")
+player2 = PokerPlayer("Bob")
 
-# Initialize a game with a specified trump suit and hand size
-game = Game("Hearts", 4, player1, player2)
-print(game)  # Output: Game of 2 players
+# Create a game
+game = PokerGame(0, player1, player2)
+game.deal_initial_cards()
+
+# Compare cards
+print(ace_hearts > king_spades)  # Output: True (Spades > Hearts)
+```
+
+#### Creating Custom Card Games
+
+```python
+from pycardgame import GenericCard, GenericDeck, GenericPlayer, GenericGame
+
+# Define a new type of card
+class CustomCard(GenericCard):
+    RANKS = ["1", "2", "3"]
+    SUITS = ["Red", "Blue", "Green"]
+
+# Use custom cards
+card1 = CustomCard("1", "Red")
+card2 = CustomCard("2", "Blue")
+
+# Create a custom deck class
+class CustomDeck(GenericDeck[CustomCard]):
+    pass
+
+# Create a deck and add the predefined cards from above
+deck = CustomDeck()
+deck.add(card1, card2)
+
+# Create a custom player class
+class CustomPlayer(GenericPlayer[CustomCard]):
+    pass
+
+# Create some new players
+player1 = CustomPlayer("Alice")
+player2 = CustomPlayer("Bob")
+
+# Create a custom game class
+class CustomGame(GenericGame[CustomCard]):
+    def __init__(self, deck=None, discard_pile=None, trump=None, hand_size=4,
+                 starting_player_index=0, *players):
+        super().__init__(CustomCard, CustomDeck, deck, discard_pile, trump,
+                         hand_size, starting_player_index, *players)
+
+    def play_round(self):
+        # Some custom game logic
+        current = self.get_current_player()
+        self.play(current, current.play_card(self.get_current_player().hand[0])[0])
+
+# ...and use the newly created classes
+game = CustomGame(deck.shuffle(), None, "Red", 3, 0, player1, player2)
+game.deal_initial_cards()
+game.play_round()
 ```
 
 ## Project Structure
@@ -99,15 +136,13 @@ print(game)  # Output: Game of 2 players
 The repository is organized into several key files:
 
 - `base.py`:
-  Contains the core implementations of the [Card](Card) and [Deck](Deck)
-  classes. These classes handle the creation and management of individual cards
-  and full decks.
+  Contains the core implementations of the [GenericCard](GenericCard) and [GenericDeck](GenericDeck) classes. These classes handle the creation and management of individual cards and full decks.
 - `game.py`:
-  Implements the [Player](Player) and [Game](Game) classes. These facilitate
-  game mechanics such as dealing cards, playing turns, and scoring.
+  Implements the [GenericPlayer](GenericPlayer) and [GenericGame](GenericGame) classes. These facilitate game mechanics such as dealing cards, playing turns, and scoring.
+- `presets.py`:
+  Provides preset implementations for common card games, such as poker.
 - `types.py`:
-  Provides several type aliases for suits and ranks using e.g. Python's Literal
-  types, ensuring type safety throughout the package.
+  Provides several type aliases for suits and ranks using e.g. Python's Literal types, ensuring type safety throughout the package.
 
 ## Contributing
 
@@ -124,7 +159,7 @@ details, refer to the [LICENSE](LICENSE) file included in the repository.
 ---
 
 For more detailed information on the library's classes, methods, and usage,
-refer to the individual documentation pages for the [Card](Card), [Deck](Deck),
-[Player](Player), and [Game](Game) classes. These pages provide in-depth
+refer to the individual documentation pages for the [Card](GenericCard), [Deck](GenericDeck),
+[Player](GenericPlayer), and [Game](GenericGame) classes. These pages provide in-depth
 explanations and examples to help you leverage PyCardGame effectively in your
 projects.
